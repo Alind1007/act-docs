@@ -95,12 +95,19 @@ act -j 'test'
 
 ## Configuration file
 
-`act` reads arguments from the following sources in order:
+`act` appends arguments from each source to a single list in this order:
 
 1. `act/actrc` in your user configuration directory. Unlike `.actrc`, this filename has no leading dot.
 2. `.actrc` in your home directory.
 3. `.actrc` in the directory where you run `act`.
 4. Command-line arguments.
+
+How repeated arguments are handled depends on the flag.
+For example, `--env A=1` in your home file and `--env B=2` in the project file set both variables.
+
+By default, `act` accepts only a subset of flags in the project `.actrc` and skips environment variable expansion there.
+It warns and ignores disallowed flags such as `--secret`. Set those flags in your user configuration or on the command line.
+If you trust the project file, you can enable `--trust-project-actrc` in either of those places.
 
 If `XDG_CONFIG_HOME` points to an absolute path, the first file is `$XDG_CONFIG_HOME/act/actrc`.
 Otherwise, the default location depends on your operating system:
