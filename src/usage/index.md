@@ -95,7 +95,19 @@ act -j 'test'
 
 ## Configuration file
 
-Act can be configured using `.actrc` files. All found arguments will be parsed and appended to a list, in order of: .actrc as per the XDG spec, .actrc in HOME directory, .actrc in invocation directory, cli arguments.
+`act` reads arguments from the following sources in order:
+
+1. `act/actrc` in your user configuration directory. Unlike `.actrc`, this filename has no leading dot.
+2. `.actrc` in your home directory.
+3. `.actrc` in the directory where you run `act`.
+4. Command-line arguments.
+
+If `XDG_CONFIG_HOME` points to an absolute path, the first file is `$XDG_CONFIG_HOME/act/actrc`.
+Otherwise, the default location depends on your operating system:
+
+- Linux: `~/.config/act/actrc`
+- macOS: `~/Library/Application Support/act/actrc`
+- Windows: `%LOCALAPPDATA%\act\actrc`
 
 Format: One argument per line, no comments supported.
 
