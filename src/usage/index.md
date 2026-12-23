@@ -108,6 +108,7 @@ For example, `--env A=1` in your home file and `--env B=2` in the project file s
 By default, `act` accepts only a subset of flags in the project `.actrc` and skips environment variable expansion there.
 It warns and ignores disallowed flags such as `--secret`. Set those flags in your user configuration or on the command line.
 If you trust the project file, you can enable `--trust-project-actrc` in either of those places.
+Project-file restrictions were introduced in [v0.2.92](https://github.com/nektos/act/releases/tag/v0.2.92) and corrected in [v0.2.95](https://github.com/nektos/act/releases/tag/v0.2.95); use v0.2.95 or later before relying on them.
 
 If `XDG_CONFIG_HOME` points to an absolute path, the first file is `$XDG_CONFIG_HOME/act/actrc`.
 Otherwise, the default location depends on your operating system:
